@@ -1,0 +1,23 @@
+*.RIO Created by B1NEP
+*Case: Sand_4m_H250
+*GEOMETRY: L=20 W=10 dir=L target=L
+*A2MODEL {"width":56,"EA":24000000,"kGA":10000000,"kn":550000,"ks":50000,"relativeSize":2,"maxStep":0.25,"water":"phreatic","soilOptions":[{}],"implicitPreload":[false]}
+16 65262
+0
+*SOILMETA {"type":"Sand","analysis":"effective","E50ref":45000,"Eoedref":45000,"Eurref":135000,"nuUr":0.2,"m":0.5,"Rinter":0.7}
+24 1.89 1.04 0.333333333333 0.5 3 0 30 0 0 3000 0
+10 0.5
+WAT(1) 10  0
+WAT(1) 16  6
+WAT(2) 10  0
+WAT(2) 16  6
+EXC(2) 1.5
+CAL(0)
+BUT(1) 1 5 0 0 19358
+*STRUT H 250x250x9x14
+*STRUTK {"mode":"symmetrical","L":10,"Rs":0.5,"theta_s":0}
+CAL(0)
+EXC(2) 4
+CAL(0)
+FIN
+STOP

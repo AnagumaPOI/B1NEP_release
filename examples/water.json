@@ -7,35 +7,28 @@
     }
   ],
   "wall_depth": 16,
-  "initial_gwl": 1,
-  "retained_water_level": 1,
+  "initial_gwl": 10,
+  "retained_water_level": 10,
   "stages": [
     {
       "stage_id": 1,
-      "excavation_level": 2,
+      "excavation_level": 1.5,
       "pumping": {
-        "water_level": 3
+        "water_level": 10
       }
     },
     {
       "stage_id": 2,
-      "excavation_level": 2,
+      "excavation_level": 1.5,
       "pumping": {
-        "water_level": 3
+        "water_level": 10
       }
     },
     {
       "stage_id": 3,
       "excavation_level": 4,
       "pumping": {
-        "water_level": 5
-      }
-    },
-    {
-      "stage_id": 4,
-      "excavation_level": 6,
-      "pumping": {
-        "water_level": 7
+        "water_level": 10
       }
     }
   ]

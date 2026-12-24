@@ -1,0 +1,21 @@
+A2I version=1
+# L section | kN, m, kPa | RIO 1 tf = 9.80665 kN
+model width=56 depth=24 pitWidth=10 relativeSize=2 mesh=geometry
+material id=L1 model=HS_Drained gamma=18.5345685 gammaSat=20.005566 K0=0.5 Rinter=0.7 E50=45000 Eoed=45000 Eur=135000 nuUr=0.2 m=0.5 c=0 phi=30 psi=0 pref=100 capMin=1
+layer bottom=24 material=L1
+wall depth=16 EA=24000000 EI=640001.5923 kGA=10000000
+interface mode=direct kn=550000 ks=50000
+solver maxStep=0.25
+water mode=phreatic gammaW=9.80665 head=-10
+strut depth=1 EA=949185.6535 spacing=5
+stage action=install_wall
+# RIO stage 1
+stage action=excavate depth=1.5
+# CAL 1
+# RIO stage 2
+stage action=install_strut depth=1 prestress=0
+# CAL 2
+# RIO stage 3
+stage action=excavate depth=4
+# CAL 3
+# Builder {"name":"Sand_4m_H250","length":20,"soils":[{"type":"Sand","Ka":0.333333333333,"Kp":3,"Da":0,"Dp":0,"kh":3000,"khp":0,"gamma_sub":1.04}],"supports":[{"type":"H 250x250x9x14","length":10}]}

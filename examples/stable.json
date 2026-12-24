@@ -7,7 +7,7 @@
       }
     ],
     "max_le": 0.5,
-    "w_depth": 1,
+    "w_depth": 10,
     "opt_A": false,
     "opt_F": false,
     "opt_CW": false,
@@ -17,7 +17,7 @@
     "direction": "L",
     "directionMode": "L",
     "lwSharedStages": false,
-    "case_name": "Builder_Quick",
+    "case_name": "Sand_4m_H250",
     "wall_builder_meta": null,
     "a2Model": {
       "width": 56,
@@ -46,11 +46,11 @@
       "depth": 24,
       "gamma": 1.89,
       "gamma_sub": 1.04,
-      "Ka": 0.271,
-      "K0": 0.45,
-      "Kp": 3.69,
-      "c": 0.204,
-      "phi": 35,
+      "Ka": 0.333333333333,
+      "K0": 0.5,
+      "Kp": 3,
+      "c": 0,
+      "phi": 30,
       "Da": 0,
       "Dp": 0,
       "kh": 3000,
@@ -63,28 +63,35 @@
         {
           "type": "WAT",
           "side": 1,
-          "Z1": 1,
+          "Z1": 10,
+          "U": 0,
+          "resetWater": false
+        },
+        {
+          "type": "WAT",
+          "side": 1,
+          "Z1": 16,
+          "U": 6,
+          "resetWater": false
+        },
+        {
+          "type": "WAT",
+          "side": 2,
+          "Z1": 10,
           "U": 0,
           "resetWater": false
         },
         {
           "type": "WAT",
           "side": 2,
-          "Z1": 3,
-          "U": 0,
-          "resetWater": false
-        },
-        {
-          "type": "WAT",
-          "side": 2,
-          "Z1": 8,
-          "U": 5,
+          "Z1": 16,
+          "U": 6,
           "resetWater": false
         },
         {
           "type": "EXC",
           "side": 2,
-          "Z1": 2,
+          "Z1": 1.5,
           "berm": false
         },
         {
@@ -99,10 +106,15 @@
           "type": "BUT",
           "index": 1,
           "Z": 1,
-          "S": 2,
+          "S": 5,
           "I": 0,
           "F": 0,
-          "kstrut": 20394
+          "kstrut": 19358,
+          "strut_type": "H 250x250x9x14",
+          "strut_L": 10,
+          "support_mode": "symmetrical",
+          "k_reduction": 0.5,
+          "theta_s": 0
         },
         {
           "type": "CAL",
@@ -112,38 +124,10 @@
     },
     {
       "actions": [
-        {
-          "type": "WAT",
-          "side": 2,
-          "Z1": 5,
-          "U": 0,
-          "resetWater": false
-        },
         {
           "type": "EXC",
           "side": 2,
           "Z1": 4,
-          "berm": false
-        },
-        {
-          "type": "CAL",
-          "paren": "0"
-        }
-      ]
-    },
-    {
-      "actions": [
-        {
-          "type": "WAT",
-          "side": 2,
-          "Z1": 7,
-          "U": 0,
-          "resetWater": false
-        },
-        {
-          "type": "EXC",
-          "side": 2,
-          "Z1": 6,
           "berm": false
         },
         {

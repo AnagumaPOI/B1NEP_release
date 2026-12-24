@@ -13,9 +13,9 @@ B1NEP 與 A2NEP 將深開挖建模、分階段有限元素分析與成果檢視�
 
 B1NEP 以一維分析追蹤壁體位移、彎矩、剪力及支撐軸力，方便找出各階段的控制值。A2NEP 以二維網格呈現周圍地盤的變形、應力與孔隙水壓。兩者都可逐階段檢視成果，也可透過命令列接入批次分析流程。
 
-![A2NEP 第四階段的總位移分布與變形網格](screenshots/a2-fields.png)
+![A2NEP 第三階段的總位移分布與變形網格](screenshots/a2-fields.png)
 
-*四階段開挖範例。色階表示總位移（mm），畫面中的變形放大 50 倍，數值未放大。*
+*砂土開挖至 4 m，地表下 1 m 設一道 H250 支撐。第三階段的地盤最大總位移為 7.55 mm，網格變形放大 50 倍，色階顯示實際數值。*
 
 ## 安裝與授權
 
@@ -39,82 +39,128 @@ B1NEP 與 A2NEP 共用裝置授權。求解時需要連線驗證，會傳送電�
 
 ## 操作範例
 
-範例採用 16 m 擋土壁，先開挖至 2 m，架設一道支撐後再依序開挖至 4 m、6 m。可從 [examples](examples) 開啟檔案並按 **Download raw file**，或下載 [全部範例與說明](https://github.com/AnagumaPOI/B1NEP_release/archive/refs/heads/main.zip) 後解壓縮。
+### 砂土開挖 4 m，架設一道 H250 水平支撐
 
-| 模式 | 範例檔 | 查看重點 |
+[下載完整範例 ZIP](https://github.com/AnagumaPOI/B1NEP_release/archive/refs/heads/main.zip) 後，解壓縮並開啟 `examples` 資料夾。也可以點選下表的檔案，再按 **Download raw file** 單獨下載。
+
+| 想查看的成果 | 使用模式 | 匯入檔案 |
 | --- | --- | --- |
-| B1NEP · 1D | [Builder_Quick.rio](examples/Builder_Quick.rio) | 壁體位移、彎矩、剪力與支撐力 |
-| A2NEP · 2D | [Builder_Quick_L.a2i](examples/Builder_Quick_L.a2i) | 壁體內力、地盤變形、應力與孔隙水壓 |
+| 壁體位移、彎矩、剪力與支撐軸力 | B1NEP · 1D | [Sand_4m_H250.rio](examples/Sand_4m_H250.rio) |
+| 壁體內力、周圍地盤變形與應力分布 | A2NEP · 2D | [Sand_4m_H250_L.a2i](examples/Sand_4m_H250_L.a2i) |
 
-### 建立與檢視施工階段
+開挖區長 20 m、寬 10 m，擋土壁深 16 m。地表下 24 m 內都是砂土，摩擦角 **φ = 30°**、凝聚力 **c = 0**。坑內外地下水位均在地表下 **10 m**，比最終開挖面低 6 m。全程不降水、不回填。
 
-按左上角程式名稱切換模式，用右上角向下箭頭匯入對應的範例。依序在 **Project** 確認幾何與壁體、**Site** 檢查土層，再到 **Stages** 用左右箭頭預覽各施工階段。
+### 1. 匯入模型，確認施工順序
 
-![B1NEP 施工階段編輯、三維預覽與開挖剖面](screenshots/b1-stages.png)
+按左上角程式名稱切換模式，再按右上角的向下箭頭匯入對應檔案。到 **Stages** 用左右箭頭逐步預覽。
 
-### 執行 FEM 與讀取成果
+| 階段 | 施工動作 | 當時開挖深度 |
+| --- | --- | ---: |
+| Stage 1 | 先開挖，留出架設支撐的空間 | 1.5 m |
+| Stage 2 | 在地表下 1 m 架設 H 250×250×9×14 水平支撐，跨距 10 m，沿牆間距 5 m，預力為零 | 1.5 m |
+| Stage 3 | 保留支撐，繼續開挖至坑底 | 4 m |
 
-開啟 **FEM**，確認輸入內容後，在 B1NEP 按 **Run FEM from RIO**，在 A2NEP 按 **Run FEM**。計算完成後按 **Show results**，在 **FEM Result** 切換到 **Stage 4**。下圖由左至右為位移、彎矩與剪力，縱軸為深度。
+![B1NEP 三個施工階段，右側顯示開挖 4 m、支撐深度 1 m 和地下水位 10 m](screenshots/b1-stages.png)
 
-![B1NEP 第四階段的支撐軸力、位移、彎矩與剪力](screenshots/b1-results.png)
+### 2. 執行 FEM，讀取最後一階的成果
 
-在 A2NEP 選擇 **2D Fields**，可切換階段與顯示量，使用 **Mesh** 顯示網格。回到 **FEM Result**，按 **Export full results (.zip)** 可另存模型、各階段場量、牆體資料、結果 JSON 和計算紀錄。
+開啟 **FEM**。在 B1NEP 按 **Run FEM from RIO**，在 A2NEP 按 **Run FEM**。完成後按 **Show results**，在 **FEM Result** 選擇 **Stage 3**。
+
+下表列出 v1.0.6 實跑結果，方便核對是否選對模式與階段。支撐軸力的負號表示受壓。
+
+| 模式 | 壁體最大水平位移 | 每支支撐軸力 |
+| --- | ---: | ---: |
+| B1NEP · 1D | 1.300 mm | −15.87 tf |
+| A2NEP · 2D | 0.830 mm | −14.90 tf |
+
+![B1NEP 第三階段的支撐軸力、壁體水平位移、彎矩與剪力](screenshots/b1-results.png)
+
+### 3. 查看 A2NEP 的地盤變形
+
+在 **2D Fields** 選擇 **Stage 3** 和 **Total displacement**，勾選 **Mesh** 即可看到頁首的變形網格。色階表示地盤節點的總位移。上表的 0.830 mm 則是壁體的水平位移。
 
 <details>
-<summary>查看 A2NEP 施工階段與 ZIP 匯出位置</summary>
+<summary>展開 A2NEP 施工階段、壁體成果與 ZIP 匯出畫面</summary>
 
-![A2NEP 施工階段編輯畫面](screenshots/a2-stages.png)
+![A2NEP 第三階段，H250 支撐間距 5 m，兩側水位深度均為 10 m](screenshots/a2-stages.png)
 
-![A2NEP 結果摘要和右上方的完整 ZIP 匯出按鈕](screenshots/a2-results.png)
+回到 **FEM Result**，按右上角 **Export full results (.zip)**，可另存模型、各階段場量、牆體資料、結果 JSON 和計算紀錄。
+
+![A2NEP 第三階段的壁體成果與右上角完整 ZIP 匯出按鈕](screenshots/a2-results.png)
 
 </details>
 
 > **保存成果**　桌面版的運算暫存放在 `%TEMP%\B1NEP\Runs`。程式會清理已結束且超過 7 天的暫存，Windows 也可能提早清理。需要保留的結果請在下次計算或關閉程式前另存到工程資料夾。
 
+範例供操作練習。實際工程請依現地條件確認材料參數、施工階段、邊界條件與收斂情形。
+
 ## 命令提示字元
 
-以下命令適用於 Windows **CMD**。先在桌面版完成裝置授權。開啟下載後的 `examples` 資料夾，在檔案總管網址列輸入 `cmd` 並按 Enter。若安裝時選了其他位置，請修改第一行。
+先在桌面版完成授權，再開啟 Windows **CMD**。每次開啟新視窗，先設定一次安裝位置。若安裝在其他資料夾，請改成實際路徑。
 
 ```bat
 set "NEP=%ProgramFiles%\B1NEP"
-if not exist "out" mkdir "out"
 ```
 
-### B1NEP 的 RIO 分析
+**把方括號連同裡面的文字換成實際路徑，保留雙引號。** 輸入檔要包含副檔名。輸出若是檔案，請先建立存放它的資料夾。
+
+### B1NEP｜輸入 RIO，輸出到一個資料夾
 
 ```bat
-start "" /wait "%NEP%\B1NEP.exe" FEM "Builder_Quick.rio" "out\b1"
-echo %ERRORLEVEL%
+start "" /wait "%NEP%\B1NEP.exe" FEM "[輸入檔(.rio)]" "[輸出資料夾]"
 ```
 
-回傳碼為 `0` 時，開啟 `out\b1\result.txt` 查看文字成果，或以其他程式讀取 `out\b1\Builder_Quick_results.json`。省略輸出資料夾時，預設寫入輸入檔旁的 `Builder_Quick_results`。若計算失敗，可查看輸出資料夾內的 `cli_error.txt`。
+完成後，在輸出資料夾開啟 `result.txt` 查看文字成果，或讀取檔名以 `_results.json` 結尾的計算結果。
 
-只想將 RIO 解析為 JSON 時，可使用下列指令，不執行 FEM。
+### A2NEP｜輸入 A2I，輸出壁體資料
 
 ```bat
-"%NEP%\_internal\native\B1NEP_FEM.exe" --parse "Builder_Quick.rio" > "out\model.json"
+"%NEP%\_internal\native\A2NEP_FEM.exe" -input "[輸入檔(.a2i)]" -output "[壁體成果檔(.csv)]"
 ```
 
-### A2NEP 的 A2I 分析
+<details>
+<summary>同時輸出牆體節點和二維場量</summary>
 
 ```bat
-"%NEP%\_internal\native\A2NEP_FEM.exe" -input "Builder_Quick_L.a2i" -output "out\wall.csv" -wall-nodes "out\wall_nodes.csv" -field-output "out\fields.csv"
-echo %ERRORLEVEL%
+"%NEP%\_internal\native\A2NEP_FEM.exe" ^
+  -input "[輸入檔(.a2i)]" ^
+  -output "[壁體成果檔(.csv)]" ^
+  -wall-nodes "[牆體節點檔(.csv)]" ^
+  -field-output "[二維場量檔(.csv)]"
 ```
 
-`wall.csv` 記錄壁體分析結果，`wall_nodes.csv` 提供牆體節點資料，`fields.csv` 包含二維場量。若只需壁體結果，可省略 `-field-output` 及其檔名以節省磁碟空間。
+三個輸出檔請使用不同路徑。二維場量通常較大，需要時再加上 `-field-output`。
 
-### 穩定性與分階段水位計算
+</details>
 
-輸入格式可參考 [stable.json](examples/stable.json) 與 [water.json](examples/water.json)。兩個命令都接受單一 JSON 物件，或由多個案例組成的 JSON 陣列。
+<details>
+<summary>只將 RIO 轉成模型 JSON</summary>
 
 ```bat
-start "" /wait "%NEP%\B1NEP.exe" STABLE "stable.json" "out\stable-result.json"
-echo %ERRORLEVEL%
-start "" /wait "%NEP%\B1NEP.exe" WATER "water.json" "out\water-result.json"
-echo %ERRORLEVEL%
+"%NEP%\_internal\native\B1NEP_FEM.exe" --parse "[輸入檔(.rio)]" > "[模型輸出檔(.json)]"
 ```
 
-批次執行時請在每次計算後檢查回傳碼。非零代表未成功完成，請勿沿用先前留下的輸出檔。不同案例請指定不同的輸出路徑。
+這個命令只解析模型，不執行 FEM。
 
-範例用於熟悉操作及檔案格式。實際工程請依現地條件確認材料參數、施工階段、邊界條件與收斂情形。
+</details>
+
+<details>
+<summary>穩定性檢核與分階段水位計算</summary>
+
+**穩定性檢核**　[查看輸入格式](examples/stable.json)
+
+```bat
+start "" /wait "%NEP%\B1NEP.exe" STABLE "[輸入檔(.json)]" "[穩定性成果檔(.json)]"
+```
+
+**分階段水位**　[查看輸入格式](examples/water.json)
+
+```bat
+start "" /wait "%NEP%\B1NEP.exe" WATER "[輸入檔(.json)]" "[水位成果檔(.json)]"
+```
+
+兩個命令都接受單一 JSON 物件或案例陣列。輸入和輸出請使用不同檔案。
+
+</details>
+
+批次執行時，可在每次計算後立即輸入 `echo %ERRORLEVEL%`。回傳 `0` 表示執行成功。若回傳其他數字，請先檢查錯誤，避免讀到上次留下的成果。
