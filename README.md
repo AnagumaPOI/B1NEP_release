@@ -4,6 +4,11 @@
 
 [版本與下載](https://github.com/AnagumaPOI/B1NEP_release/releases) · [安裝與授權](#安裝與授權) · [操作範例](#操作範例) · [命令提示字元](#命令提示字元)
 
+> [!IMPORTANT]
+> **官方下載聲明**
+>
+> B1NEP 與 A2NEP 的安裝檔及更新僅透過 [AnagumaPOI/B1NEP_release 的 GitHub Releases](https://github.com/AnagumaPOI/B1NEP_release/releases) 發布。請勿從第三方網站、非官方連結或轉載來源下載。作者無法保證非官方來源檔案的完整性與安全性。
+
 B1NEP 與 A2NEP 將深開挖建模、分階段有限元素分析與成果檢視整合在同一套桌面程式。使用者可匯入既有模型，或在圖形介面設定擋土壁、土層、地下水位與支撐，再依施工順序逐步預覽開挖剖面。
 
 B1NEP 以一維分析追蹤壁體位移、彎矩、剪力及支撐軸力，方便找出各階段的控制值。A2NEP 以二維網格呈現周圍地盤的變形、應力與孔隙水壓。兩者都可逐階段檢視成果，也可透過命令列接入批次分析流程。
