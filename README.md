@@ -26,8 +26,7 @@ B1NEP 以一維分析追蹤壁體位移、彎矩、剪力及支撐軸力，方�
 2. **執行計算**　保持網路連線，匯入下方範例並執行 FEM。程式會自動確認授權。已核准的裝置會直接開始計算，即使重新安裝也無須重填資料。
 3. **申請授權**　若裝置尚未申請，請填寫暱稱及電子信箱，職稱可留空。閱讀下方聲明後，按「同意並送出」。
 4. **等待核准**　看到「已送出申請，等待核准」後，請私下將 `B1-` 開頭的申請編號提供給管理人。可以先關閉視窗，核准後在同一台電腦再次執行計算即可。
-
-**管理人聯絡方式**　[dodonharry11@gmail.com](mailto:dodonharry11@gmail.com) · [Threads @bearinghsu](https://www.threads.com/@bearinghsu?igshid=NTc4MTIwNjQ2YQ==)
+5. **管理人聯絡方式**　[dodonharry11@gmail.com](mailto:dodonharry11@gmail.com) · [Threads @bearinghsu](https://www.threads.com/@bearinghsu?igshid=NTc4MTIwNjQ2YQ==)
 
 ### 授權資料與隱私聲明
 
