@@ -1,6 +1,6 @@
 # B1NEP + A2NEP
 
-**深開挖一維與二維數值分析軟體** · Windows x64 · AnagumaPOI
+**深開挖一維與二維數值分析軟體** · Windows x64 · AnagumaPOI · [v1.0.6 版本說明與下載](https://github.com/AnagumaPOI/B1NEP_release/releases/tag/v1.0.6)
 
 [版本與下載](https://github.com/AnagumaPOI/B1NEP_release/releases) · [安裝與授權](#安裝與授權) · [操作範例](#操作範例) · [命令提示字元](#命令提示字元)
 
@@ -19,11 +19,21 @@ B1NEP 以一維分析追蹤壁體位移、彎矩、剪力及支撐軸力，方�
 
 ## 安裝與授權
 
-1. **安裝**　從 [Releases](https://github.com/AnagumaPOI/B1NEP_release/releases) 選擇已發布版本的 `.msi`。若尚未列出 MSI，表示安裝檔尚未公開。雙擊執行，選擇安裝位置，完成後從桌面或開始功能表開啟 B1NEP。
-2. **申請裝置授權**　保持網路連線，匯入下方範例，在 **FEM** 頁面執行第一次計算。程式會送出裝置授權申請。只完成安裝還不會送出申請。
-3. **等待核准**　若出現 `pending approval`，請聯絡發行者 AnagumaPOI。等待期間可以關閉程式。核准後，使用同一台電腦與 Windows 帳戶重新開啟程式，再執行計算即可。
+> [!WARNING]
+> **v1.0.6 的 MSI 未加上數位簽章**，Windows 可能顯示未知的發行者。請確認下載來源，並在下載資料夾使用 PowerShell 執行 `Get-FileHash .\B1NEP-A2NEP-1.0.6-x64.msi -Algorithm SHA256`，與版本頁的 SHA-256 核對。若不相符，請勿安裝。
 
-B1NEP 與 A2NEP 共用裝置授權。求解時需要連線驗證，授權請求包含電腦名稱、裝置雜湊、程式版本與既有授權編號，不包含工程模型或分析結果。請勿在公開討論區張貼授權檔或裝置資料。
+1. **安裝**　從 [GitHub Releases](https://github.com/AnagumaPOI/B1NEP_release/releases) 下載並核對 MSI。雙擊執行，選擇安裝位置，完成後從桌面或開始功能表開啟 B1NEP。
+2. **申請授權**　保持網路連線，匯入下方範例並執行 FEM。首次使用需要授權的功能時，請填寫暱稱及電子信箱，職稱可留空。閱讀下方聲明後，按「同意並送出」。已有有效授權的裝置無須重填。
+3. **等待核准**　看到「已送出申請，等待核准」後，請私下將 `B1-` 開頭的申請編號提供給管理人。等待期間可以關閉程式。
+4. **查詢授權**　核准後，在同一台電腦重新執行計算，按「查詢授權」即可繼續。若之前已送出申請，亦可直接查詢，無須重複送出。
+
+**管理人聯絡方式**　[dodonharry11@gmail.com](mailto:dodonharry11@gmail.com) · [Threads @bearinghsu](https://www.threads.com/@bearinghsu?igshid=NTc4MTIwNjQ2YQ==)
+
+### 授權資料與隱私聲明
+
+按「同意並送出」後，暱稱、電子信箱、選填的職稱、電腦名稱、裝置雜湊、申請編號及程式版本會上傳至 Cloudflare 後台，供管理人審核與聯絡。**網路安全無法完全保證，建議不要使用本名或全名**，並留意電腦名稱是否含有個資。電子信箱可使用新建且能收信的帳號。
+
+B1NEP 與 A2NEP 共用裝置授權。求解時需要連線驗證，會傳送電腦名稱、裝置雜湊、程式版本與既有授權編號。工程模型與分析結果不會隨授權請求上傳。請勿在公開討論區張貼電子信箱、申請編號、授權檔或裝置資料。
 
 ## 操作範例
 
@@ -61,7 +71,7 @@ B1NEP 與 A2NEP 共用裝置授權。求解時需要連線驗證，授權請求�
 
 ## 命令提示字元
 
-以下命令適用於 Windows **CMD**，以 1.0.5 版測試。先在桌面版完成裝置授權。開啟下載後的 `examples` 資料夾，在檔案總管網址列輸入 `cmd` 並按 Enter。若安裝時選了其他位置，請修改第一行。
+以下命令適用於 Windows **CMD**。先在桌面版完成裝置授權。開啟下載後的 `examples` 資料夾，在檔案總管網址列輸入 `cmd` 並按 Enter。若安裝時選了其他位置，請修改第一行。
 
 ```bat
 set "NEP=%ProgramFiles%\B1NEP"
