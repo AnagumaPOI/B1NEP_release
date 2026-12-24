@@ -1,0 +1,42 @@
+{
+  "layers": [
+    {
+      "top": 0,
+      "bottom": 24,
+      "drain_condition": "drained"
+    }
+  ],
+  "wall_depth": 16,
+  "initial_gwl": 1,
+  "retained_water_level": 1,
+  "stages": [
+    {
+      "stage_id": 1,
+      "excavation_level": 2,
+      "pumping": {
+        "water_level": 3
+      }
+    },
+    {
+      "stage_id": 2,
+      "excavation_level": 2,
+      "pumping": {
+        "water_level": 3
+      }
+    },
+    {
+      "stage_id": 3,
+      "excavation_level": 4,
+      "pumping": {
+        "water_level": 5
+      }
+    },
+    {
+      "stage_id": 4,
+      "excavation_level": 6,
+      "pumping": {
+        "water_level": 7
+      }
+    }
+  ]
+}

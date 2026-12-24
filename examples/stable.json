@@ -1,0 +1,156 @@
+{
+  "wall": {
+    "sections": [
+      {
+        "depth": 16,
+        "EI": 65262
+      }
+    ],
+    "max_le": 0.5,
+    "w_depth": 1,
+    "opt_A": false,
+    "opt_F": false,
+    "opt_CW": false,
+    "cw_ratio": 0.6666666666666666,
+    "L": 20,
+    "W": 10,
+    "direction": "L",
+    "directionMode": "L",
+    "lwSharedStages": false,
+    "case_name": "Builder_Quick",
+    "wall_builder_meta": null,
+    "a2Model": {
+      "width": 56,
+      "EA": 24000000,
+      "kGA": 10000000,
+      "kn": 550000,
+      "ks": 50000,
+      "relativeSize": 2,
+      "maxStep": 0.25,
+      "water": "phreatic"
+    },
+    "useSuggestions": false
+  },
+  "layers": [
+    {
+      "hs": {
+        "E50ref": 45000,
+        "Eoedref": 45000,
+        "Eurref": 135000,
+        "nuUr": 0.2,
+        "m": 0.5,
+        "Rinter": 0.7
+      },
+      "type": "Sand",
+      "analysis": "effective",
+      "depth": 24,
+      "gamma": 1.89,
+      "gamma_sub": 1.04,
+      "Ka": 0.271,
+      "K0": 0.45,
+      "Kp": 3.69,
+      "c": 0.204,
+      "phi": 35,
+      "Da": 0,
+      "Dp": 0,
+      "kh": 3000,
+      "khp": 0
+    }
+  ],
+  "stages": [
+    {
+      "actions": [
+        {
+          "type": "WAT",
+          "side": 1,
+          "Z1": 1,
+          "U": 0,
+          "resetWater": false
+        },
+        {
+          "type": "WAT",
+          "side": 2,
+          "Z1": 3,
+          "U": 0,
+          "resetWater": false
+        },
+        {
+          "type": "WAT",
+          "side": 2,
+          "Z1": 8,
+          "U": 5,
+          "resetWater": false
+        },
+        {
+          "type": "EXC",
+          "side": 2,
+          "Z1": 2,
+          "berm": false
+        },
+        {
+          "type": "CAL",
+          "paren": "0"
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "type": "BUT",
+          "index": 1,
+          "Z": 1,
+          "S": 2,
+          "I": 0,
+          "F": 0,
+          "kstrut": 20394
+        },
+        {
+          "type": "CAL",
+          "paren": "0"
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "type": "WAT",
+          "side": 2,
+          "Z1": 5,
+          "U": 0,
+          "resetWater": false
+        },
+        {
+          "type": "EXC",
+          "side": 2,
+          "Z1": 4,
+          "berm": false
+        },
+        {
+          "type": "CAL",
+          "paren": "0"
+        }
+      ]
+    },
+    {
+      "actions": [
+        {
+          "type": "WAT",
+          "side": 2,
+          "Z1": 7,
+          "U": 0,
+          "resetWater": false
+        },
+        {
+          "type": "EXC",
+          "side": 2,
+          "Z1": 6,
+          "berm": false
+        },
+        {
+          "type": "CAL",
+          "paren": "0"
+        }
+      ]
+    }
+  ]
+}
