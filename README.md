@@ -1,3 +1,5 @@
+**[線上閱讀 B1NEP + A2NEP 操作與介接手冊（繁體中文）](https://anagumapoi.github.io/B1NEP_release/)**
+
 # B1NEP + A2NEP
 
 **深開挖一維與二維數值分析軟體** · Windows x64 · AnagumaPOI · [v1.0.6 版本說明與下載](https://github.com/AnagumaPOI/B1NEP_release/releases/tag/v1.0.6)
