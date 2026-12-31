@@ -2,7 +2,7 @@
 
 # B1NEP + A2NEP
 
-**深開挖一維與二維數值分析軟體** · Windows x64 · AnagumaPOI · [v1.0.6 版本說明與下載](https://github.com/AnagumaPOI/B1NEP_release/releases/tag/v1.0.6)
+**深開挖一維與二維數值分析軟體** · Windows x64 · AnagumaPOI · [v1.0.7 版本說明與下載](https://github.com/AnagumaPOI/B1NEP_release/releases/tag/v1.0.7)
 
 [版本與下載](https://github.com/AnagumaPOI/B1NEP_release/releases) · [安裝與授權](#安裝與授權) · [操作範例](#操作範例) · [命令提示字元](#命令提示字元)
 
@@ -22,7 +22,9 @@ B1NEP 以一維分析追蹤壁體位移、彎矩、剪力及支撐軸力，方�
 ## 安裝與授權
 
 > [!WARNING]
-> **Windows 可能顯示未知的發行者。請確認下載來源，並在下載資料夾使用 PowerShell 執行 `Get-FileHash .\B1NEP-A2NEP-1.0.6-x64.msi -Algorithm SHA256`，與版本頁的 SHA-256 核對。若不相符，請勿安裝。
+> **Windows 可能顯示未知的發行者。** 請確認下載來源，並在下載資料夾使用 PowerShell 執行 `Get-FileHash .\B1NEP-A2NEP-1.0.7-x64.msi -Algorithm SHA256`，與版本頁的 SHA-256 核對。若不相符，請勿安裝。
+
+**使用 1.0.6 或更早版本的使用者**，請手動下載 [1.0.7 安裝檔](https://github.com/AnagumaPOI/B1NEP_release/releases/download/v1.0.7/B1NEP-A2NEP-1.0.7-x64.msi)，儲存工作並關閉程式，再執行 MSI 升級。自本版起，桌面程式啟動時會向官方 GitHub 查詢最新正式版。發現較高版號時，按「前往下載」可開啟發布頁，也可選擇「稍後再說」。程式不會自動安裝更新。
 
 1. **安裝**　從 [GitHub Releases](https://github.com/AnagumaPOI/B1NEP_release/releases) 下載並核對 MSI。雙擊執行，選擇安裝位置，完成後從桌面或開始功能表開啟 B1NEP。
 2. **執行計算**　保持網路連線，匯入下方範例並執行 FEM。程式會自動確認授權。已核准的裝置會直接開始計算，即使重新安裝也無須重填資料。
